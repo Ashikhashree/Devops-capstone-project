@@ -210,3 +210,48 @@ minikube image ls | grep hello-app
 
 ![Screenshot 1](screenshots/q8-1.png)
 ![Screenshot 2](screenshots/q8-2.png)
+
+### Q9 – Kubernetes Containers
+
+**Files created:**
+- `kubernetes/deployment.yaml`
+- `kubernetes/service.yaml`
+
+**Commands used:**
+
+```bash
+kubectl apply -f kubernetes/deployment.yaml
+kubectl get deployments -n capstone
+kubectl get pods -n capstone
+kubectl apply -f kubernetes/service.yaml
+kubectl get services -n capstone
+minikube service hello-service -n capstone
+kubectl scale deployment hello-deployment --replicas=4 -n capstone
+kubectl delete pod <pod-name> -n capstone
+kubectl get pods -n capstone
+docker build -t hello-app:v3 .
+minikube image load hello-app:v3
+kubectl set image deployment/hello-deployment hello-app=hello-app:v3 -n capstone
+kubectl rollout status deployment/hello-deployment -n capstone
+kubectl rollout history deployment/hello-deployment -n capstone
+kubectl rollout undo deployment/hello-deployment -n capstone
+```
+
+**Key concepts:**
+- Created a Deployment with two replicas.
+- Configured CPU and memory requests and limits.
+- Added readiness and liveness probes.
+- Both probes access `/`, which increases the application visit count.
+- Exposed the application using a NodePort Service.
+- Scaled the deployment to four replicas.
+- Deleted a Pod and verified automatic replacement.
+- Performed a rolling update from v2 to v3 and rolled back to v2.
+
+**Screenshots:**
+
+![Screenshot 1](screenshots/q9-1.png)
+![Screenshot 2](screenshots/q9-2.png)
+![Screenshot 3](screenshots/q9-3.png)
+![Screenshot 4](screenshots/q9-4.png)
+![Screenshot 5](screenshots/q9-5.png)
+![Screenshot 6](screenshots/q9-6.png)
