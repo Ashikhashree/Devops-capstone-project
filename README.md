@@ -120,5 +120,39 @@ docker run --rm -v "$(pwd)":/project python:3.12-slim cat /project/bind-test.txt
 
 ![Screenshot 1](screenshots/q5-1.png)
 
+### Q6 – Docker Networking
 
+**Commands used:**
+
+```bash
+docker network create --driver bridge hello-net
+docker network ls
+docker network inspect hello-net
+
+docker run -d --name web1 --network hello-net hello-app:v2
+docker run --rm --name web2 --network hello-net python:3.12-slim python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
+
+docker run -d --name web1-default hello-app:v2
+docker run --rm --name web2-default python:3.12-slim python -c "import urllib.request; print(urllib.request.urlopen('http://web1-default:5000').read().decode())"
+
+docker run -d --name web2 --network hello-net hello-app:v2
+docker network inspect hello-net
+
+docker rm -f web1 web2 web1-default
+```
+
+**Explanation:**
+
+- **Custom bridge:** Containers can communicate using container names through automatic DNS resolution.
+- **Default bridge:** Container names do not automatically resolve through DNS.
+- `docker network inspect` displays the connected containers and their IP addresses.
+
+**Screenshots:**
+
+![Screenshot 1](screenshots/q6-1.png)
+![Screenshot 2](screenshots/q6-2.png)
+![Screenshot 3](screenshots/q6-3.png)
+![Screenshot 4](screenshots/q6-4.png)
+![Screenshot 5](screenshots/q6-5.png)
+![Screenshot 6](screenshots/q6-6.png)
 
