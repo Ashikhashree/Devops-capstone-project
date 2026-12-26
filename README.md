@@ -293,3 +293,35 @@ kubectl get pv,pvc -n capstone
 ![Screenshot 3](screenshots/q10-3.png)
 ![Screenshot 4](screenshots/q10-4.png)
 
+### Q11 – Ansible Playbook
+
+**Files created:**
+- `ansible/inventory`
+- `ansible/deploy.yml`
+
+**Commands used:**
+```bash
+ansible --version
+ansible -i ansible/inventory local -m ping
+ansible-galaxy collection install community.docker
+ansible-playbook -i ansible/inventory ansible/deploy.yml --syntax-check
+ansible-playbook -i ansible/inventory ansible/deploy.yml
+docker ps
+curl http://localhost:5002
+ansible-playbook -i ansible/inventory ansible/deploy.yml
+```
+
+**Key concepts:**
+- Configured localhost using Ansible inventory.
+- Used variables for Docker image name, tag and port.
+- Created an application directory and copied application files.
+- Built a Docker image and deployed the container on port `5002`.
+- Used the URI module to verify HTTP status `200` with retries.
+- Executed the playbook twice to check idempotency.
+
+**Screenshots:**
+
+![Screenshot 1](screenshots/q11-1.png)
+![Screenshot 2](screenshots/q11-2.png)
+![Screenshot 3](screenshots/q11-3.png)
+

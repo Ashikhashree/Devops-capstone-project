@@ -1,0 +1,93 @@
+
+---
+- name: Deploy Python Hello App using Ansible
+  hosts: local
+  become: false
+
+  vars:
+    app_dir: /home/ashikha_shree/hello-app
+    image_name: hello-app
+    image_tag: ansible-v1
+    app_port: 5002
+    container_name: ansible-hello-app
+
+  tasks:
+    - name: Create application directory
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+
+    - name: Create app directory
+      file:
+        path: "{{ app_dir }}/app"
+        state: directory
+
+    - name: Copy application files
+      copy:
+        src: "{{ playbook_dir }}/../app/"
+        dest: "{{ app_dir }}/app/"
+
+    - name: Copy Dockerfile
+      copy:
+        src: "{{ playbook_dir }}/../Dockerfile"
+        dest: "{{ app_dir }}/Dockerfile"
+
+    - name: Build Docker image
+      community.docker.docker_image:
+        name: "{{ image_name }}"
+        tag: "{{ image_tag }}"
+        source: build
+        build:
+          path: "{{ app_dir }}"
+
+    - name: Run application container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ image_name }}:{{ image_tag }}"
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "{{ app_port }}:5000"
+
+    - name: Check application response
+      uri:
+        url: "http://localhost:{{ app_port }}"
+        status_code: 200
+      register: app_response
+      retries: 10
+      delay: 5
+      until: app_response.status == 200
+
+### Q11 – Ansible Playbook
+
+**Files created:**
+- `ansible/inventory`
+- `ansible/deploy.yml`
+
+**Commands used:**
+```bash
+ansible --version
+ansible -i ansible/inventory local -m ping
+ansible-galaxy collection install community.docker
+ansible-playbook -i ansible/inventory ansible/deploy.yml --syntax-check
+ansible-playbook -i ansible/inventory ansible/deploy.yml
+docker ps
+curl http://localhost:5002
+ansible-playbook -i ansible/inventory ansible/deploy.yml
+```
+
+**Key concepts:**
+- Configured localhost using Ansible inventory.
+- Used variables for Docker image name, tag and port.
+- Created an application directory and copied application files.
+- Built a Docker image and deployed the container on port `5002`.
+- Used the URI module to verify HTTP status `200` with retries.
+- Executed the playbook twice to check idempotency.
+
+**Screenshots:**
+
+![Screenshot 1](screenshots/q11-1.png)
+![Screenshot 2](screenshots/q11-2.png)
+![Screenshot 3](screenshots/q11-3.png)
+![Screenshot 4](screenshots/q11-4.png)
+![Screenshot 5](screenshots/q11-5.png)
