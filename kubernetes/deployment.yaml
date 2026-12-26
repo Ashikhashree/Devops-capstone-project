@@ -4,7 +4,7 @@ metadata:
   name: hello-deployment
   namespace: capstone
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: hello
@@ -13,6 +13,8 @@ spec:
       labels:
         app: hello
     spec:
+      securityContext:
+        fsGroup: 1000
       containers:
         - name: hello-app
           image: hello-app:v2
@@ -38,3 +40,16 @@ spec:
               port: 5000
             initialDelaySeconds: 10
             periodSeconds: 15
+          volumeMounts:
+            - name: hello-storage
+              mountPath: /data
+            - name: config-volume
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: hello-storage
+          persistentVolumeClaim:
+            claimName: hello-pvc
+        - name: config-volume
+          configMap:
+            name: hello-config

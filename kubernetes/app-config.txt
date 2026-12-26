@@ -1,0 +1,3 @@
+Application: Hello Python App
+Environment: Kubernetes
+Purpose: ConfigMap volume test

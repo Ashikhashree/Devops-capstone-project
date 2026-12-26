@@ -255,3 +255,41 @@ kubectl rollout undo deployment/hello-deployment -n capstone
 ![Screenshot 4](screenshots/q9-4.png)
 ![Screenshot 5](screenshots/q9-5.png)
 ![Screenshot 6](screenshots/q9-6.png)
+
+### Q10 – Kubernetes Volume
+
+**Files created:**
+- `kubernetes/pvc.yaml`
+- `kubernetes/deployment.yaml`
+- `kubernetes/app-config.txt`
+
+**Commands used:**
+
+```bash
+kubectl apply -f kubernetes/pvc.yaml
+kubectl get pv
+kubectl get pvc -n capstone
+kubectl apply -f kubernetes/deployment.yaml
+kubectl get pods -n capstone
+kubectl delete pod <pod-name> -n capstone
+kubectl create configmap hello-config --from-file=kubernetes/app-config.txt -n capstone
+kubectl get configmap -n capstone
+kubectl exec -n capstone deployment/hello-deployment -- cat /config/app-config.txt
+kubectl get pv,pvc -n capstone
+```
+
+**Key concepts:**
+- Created a 1 GiB PersistentVolumeClaim.
+- Mounted persistent storage at `/data`.
+- Verified that visit count survives Pod deletion and recreation.
+- Created a ConfigMap containing a text file.
+- Mounted the ConfigMap read-only at `/config`.
+- Compared emptyDir and PersistentVolumeClaim.
+
+**Screenshots:**
+
+![Screenshot 1](screenshots/q10-1.png)
+![Screenshot 2](screenshots/q10-2.png)
+![Screenshot 3](screenshots/q10-3.png)
+![Screenshot 4](screenshots/q10-4.png)
+
