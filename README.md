@@ -156,3 +156,57 @@ docker rm -f web1 web2 web1-default
 ![Screenshot 5](screenshots/q6-5.png)
 ![Screenshot 6](screenshots/q6-6.png)
 
+### Q7 – Docker Compose
+
+**Commands used:**
+
+```bash
+docker compose up -d --build
+docker compose ps
+docker compose logs
+curl http://localhost:5000
+curl http://localhost:5003
+docker compose down
+```
+
+**Explanation:**
+
+- Created two services, `web1` and `web2`, using the same Dockerfile.
+- Published services on ports 5000 and 5003.
+- Used a shared named volume and custom bridge network.
+- Configured the greeting using a `.env` file.
+- Added a health check to `web1`.
+- Configured `web2` to wait until `web1` becomes healthy.
+- Used `docker compose down` to remove containers without deleting the volume.
+
+**Screenshots:**
+
+![Screenshot 1](screenshots/q7-1.png)
+![Screenshot 2](screenshots/q7-2.png)
+
+### Q8 – Kubernetes on Minikube
+
+**Commands used:**
+
+```bash
+minikube start --driver=docker
+kubectl cluster-info
+kubectl get nodes
+kubectl get pods -A
+kubectl create namespace capstone
+kubectl get namespaces
+minikube image load hello-app:v2
+minikube image ls | grep hello-app
+```
+
+**Kubernetes components:**
+
+- **API Server:** Receives and processes requests to the Kubernetes cluster.
+- **Scheduler:** Selects a suitable node for newly created Pods.
+- **etcd:** Stores cluster configuration and state data.
+- **Kubelet:** Ensures containers in Pods run as instructed on each node.
+
+**Screenshots:**
+
+![Screenshot 1](screenshots/q8-1.png)
+![Screenshot 2](screenshots/q8-2.png)
