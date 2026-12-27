@@ -6,11 +6,13 @@
 - Added descriptions, acceptance criteria, priorities and story points.
 - Created and started Sprint 1.
 
-#### Jira Backlog
+**Screenshots:**
+
 ![Jira Backlog](screenshots/q1-backlog.png)
 
-#### Active Sprint at Start
 ![Active Sprint Start](screenshots/q1-board-start.png)
+
+![Active Sprint End](screenshots/q1-board-end.png)
 
 ### Q2 – Docker Basics
 
