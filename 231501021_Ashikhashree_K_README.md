@@ -41,6 +41,8 @@ I also entered the container using docker exec and checked its hostname. With do
 
 ![Screenshot 2](screenshots/q2-2.png)
 
+![Screenshot 2](screenshots/q2-02-nginx-browser.png)
+
 ![Screenshot 3](screenshots/q2-3.png)
 
 ![Screenshot 4](screenshots/q2-4.png)
@@ -48,6 +50,8 @@ I also entered the container using docker exec and checked its hostname. With do
 ![Screenshot 5](screenshots/q2-5.png)
 
 ![Screenshot 6](screenshots/q2-6.png)
+
+![Screenshot 7](screenshots/q2-7.png)
 
 ### Q3 – Docker Image Pull
 
